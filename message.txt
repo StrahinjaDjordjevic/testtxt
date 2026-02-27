@@ -1,0 +1,187 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Kontrolni_kod_danci_danijele_copave_joj_cipele
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            int n = 4;
+            Fakultet[] niz = new Fakultet[10];
+            for (int i = 0; i < n; i++)
+            {
+                niz[i] = new Fakultet();
+                niz[i].Unos();
+            }
+
+            Console.WriteLine();
+
+            for (int i = 0; i < n; i++)
+            {
+                Console.WriteLine(niz[i]);
+            }
+
+            // suma studenata
+            int s = 0;
+            for (int i = 0; i < n; i++)
+            {
+                s += niz[i].BrStudenata;
+            }
+            Console.WriteLine("Suma svih studenata je: " + s);
+
+            Console.WriteLine();
+
+            //// Novi niz sa onim kod kojih je br studenata < 20
+            Fakultet[] noviNiz = new Fakultet[n];
+            int br = 0;
+            for (int i = 0; i < n; i++)
+            {
+                if (niz[i].BrStudenata < 20)
+                {
+                    noviNiz[br] = niz[i];
+                    br++;
+                }
+            }
+            for (int i = 0; i < br; i++)
+            {
+                Console.WriteLine(noviNiz[i]);
+            }
+
+            Console.WriteLine();
+
+            //// sortiraj po ceni
+            for (int i = 0; i < n - 1; i++)
+            {
+                for (int j = i + 1; j < n; j++)
+                {
+                    if (niz[i].Cena > niz[j].Cena)
+                    {
+                        Fakultet pom = niz[i];
+                        niz[i] = niz[j];
+                        niz[j] = pom;
+                    }
+                }
+            }
+            for (int i = 0; i < n; i++)
+            {
+                Console.WriteLine(niz[i]);
+            }
+
+            Console.WriteLine();
+
+            //// pomeri ciklicno za jedno mesto u levo
+            Fakultet temp = niz[0];
+            for (int i = 0; i < n - 1; i++)
+            {
+                niz[i] = niz[i + 1];
+            }
+            niz[n - 1] = temp;
+            for (int i = 0; i < n; i++)
+            {
+                Console.WriteLine(niz[i]);
+            }
+
+            Console.WriteLine();
+
+            //// izbaci sa k-tog mesta
+            Console.WriteLine("Unesi sa kog mesta zelis da izbacis: ");
+            int k = Convert.ToInt32(Console.ReadLine());
+            for (int i = k; i < n - 1; i++)
+            {
+                niz[i] = niz[i + 1];
+            }
+            n--;
+            for (int i = 0; i < n; i++)
+            {
+                Console.WriteLine(niz[i]);
+            }
+
+            Console.WriteLine();
+
+            //// ubacivanje na k-to mesto
+            Console.WriteLine("Na koje mesto hoces da ubacis broj: ");
+            k = Convert.ToInt32(Console.ReadLine());
+            Console.WriteLine("Koji broj hoces da uneses: ");
+            Fakultet x = new Fakultet();
+
+            for (int i = n; i > k; i--)
+            {
+                niz[i] = niz[i - 1];
+            }
+            niz[k] = x;
+            n++;
+
+            for (int i = 0; i < n; i++)
+            {
+                Console.WriteLine(niz[i]);
+            }
+
+            Console.WriteLine();
+
+            ////ubacivanje u sortiran niz
+            for (int i = 0; i < n - 1; i++)
+            {
+                for (int j = i + 1; j < n; j++)
+                {
+                    if (niz[i].Cena > niz[j].Cena)
+                    {
+                        Fakultet pom = niz[i];
+                        niz[i] = niz[j];
+                        niz[j] = pom;
+                    }
+                }
+            }
+
+            Console.WriteLine("Koji broj hoces sada da uneses u SORTIRAN niz? ");
+            Fakultet y = new Fakultet();
+            y.Unos();
+            if (y.Cena > niz[n - 1].Cena)
+            {
+                niz[n] = y;
+            }
+            else
+            {
+                int o = 0;
+                while (y.Cena > niz[o].Cena)
+                {
+                    o++;
+                }
+                for (int i = n; i > o; i--)
+                {
+                    niz[i] = niz[i - 1];
+                }
+                niz[o] = y;
+            }
+            n++;
+            for (int i = 0; i < n; i++)
+            {
+                Console.WriteLine(niz[i]);
+            }
+
+            // izbaci svako pojavljivanje trazenog
+            int[] niz = new int[] { 1, 1, 1, 3, 4, 1, 1, 5, 6, 7, 1, 1, 1, 9 };
+            int n = niz.Length;
+            Console.WriteLine("Koji broj trazis: ");
+            int x=Convert.ToInt32(Console.ReadLine());
+            int br = 0;
+            
+            for(int i = 0; i < n; i++)
+            {
+                if (niz[i] != x)
+                {
+                    niz[br] = niz[i];
+                    br++;
+                }
+            }
+            n = br;
+            for(int i = 0; i < n; i++)
+            {
+                Console.Write(niz[i]+ " ");
+            }
+        }
+    }
+}
